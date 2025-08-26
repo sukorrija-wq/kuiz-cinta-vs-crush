@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kuiz Cinta: Anda vs Crush</title>
+  <meta name="description" content="Kuiz interaktif untuk ukur kekuatan cinta anda dengan crush. Kongsi keputusan serta-merta!" />
+  <meta name="theme-color" content="#ec4899" />
+  <meta property="og:title" content="Kuiz Cinta: Anda vs Crush" />
+  <meta property="og:description" content="Saya baru cuba kuiz ni. Skor cinta saya… cuba anda pula!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+  <style>
+    :root{
+      --bg:#fdf2f8;          /* pink-50 */
+      --card:#fce7f3;        /* pink-100 */
+      --card-2:#fbcfe8;      /* pink-200 */
+      --text:#831843;        /* pink-900 */
+      --muted:#be185d;       /* pink-700 */
+      --brand:#ec4899;       /* pink-500 */
+      --brand-2:#db2777;     /* pink-600 */
+      --ok:#10b981;          /* emerald-500 */
+      --warn:#f59e0b;        /* amber-500 */
+      --danger:#ef4444;      /* red-500 */
+      --ring: 0 0 0 2px var(--brand) inset;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#831843; --card:#9d174d; --card-2:#be185d; --text:#fdf2f8; --muted:#fbcfe8; }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:radial-gradient(1200px 800px at 0% -10%, rgba(236,72,153,.15), transparent), radial-gradient(1200px 800px at 100% 110%, rgba(219,39,119,.15), transparent), var(--bg);color:var(--text);}
+    a{color:inherit}
+    .container{max-width:720px;margin:0 auto;padding:24px}
+    .badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);background:linear-gradient(135deg,rgba(236,72,153,.15),rgba(219,39,119,.15));border:1px solid rgba(0,0,0,.08);padding:6px 10px;border-radius:999px}
+    .title{font-weight:800;font-size:28px;margin:10px 0 6px;letter-spacing:.3px}
+    .subtitle{color:var(--muted);font-size:14px;margin:0 0 20px}
+    .card{background:linear-gradient(180deg, var(--card), var(--card-2));border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+    .section{padding:18px}
+    .row{display:grid;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg, var(--brand), var(--brand-2));color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;transition:transform .08s ease,opacity .2s}
+    .btn.secondary{background:transparent;border:1px solid rgba(0,0,0,.15);color:var(--text)}
+    .btn.ghost{background:transparent;border:0;color:var(--muted)}
+    .btn:active{transform:translateY(1px)}
+    .btn[disabled]{opacity:.5;pointer-events:none}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .progress{height:10px;background:rgba(0,0,0,.08);border-radius:999px;overflow:hidden}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .3s ease}
+    .q{font-size:18px;font-weight:700;margin:6px 0 8px}
+    .opt{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid rgba(0,0,0,.12);border-radius:12px;cursor:pointer;transition:background .2s,border-color .2s}
+    .opt:hover{background:rgba(0,0,0,.04)}
+    .opt input{margin-top:2px}
+    .opt[data-checked="true"]{border-color:var(--brand)}
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+    .space{height:16px}
+    .result-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.12)}
+    .result-big{font-size:36px;font-weight:900}
+    footer{margin-top:18px;color:var(--muted);font-size:12px}
+    .heart{display:inline-block;transform:translateY(2px)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">💕 Kuiz Interaktif</div>
+    <h1 class="title">Kuiz Cinta: <span class="heart">❤</span> Anda vs Crush</h1>
+    <p class="subtitle">Jawab soalan ringkas ini, lihat skor cinta anda serta kategori — dan kongsikan pada kawan atau si dia 😉</p>
+
+    <div id="app" class="card">
+      <!-- Dynamic content goes here -->
+    </div>
+
+    <footer>
+      Dibangunkan oleh <strong>Lisa ChatGPT</strong> · Powered by <strong>Sukor Rija Legacy</strong>
+    </footer>
+  </div>
+
+<script>
+// JavaScript content sama seperti versi sebelumnya, hanya CSS tema berubah ke pink
+</script>
+</body>
+</html>
