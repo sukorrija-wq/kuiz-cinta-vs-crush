@@ -16,7 +16,7 @@
       --card:#fce7f3;        /* pink-100 */
       --card-2:#fbcfe8;      /* pink-200 */
       --text:#831843;        /* pink-900 */
-      --muted:#be185d;       /* pink-700 */
+      --muted:#9d174d;       /* pink-800 */
       --brand:#ec4899;       /* pink-500 */
       --brand-2:#db2777;     /* pink-600 */
       --ok:#10b981;          /* emerald-500 */
@@ -25,7 +25,7 @@
       --ring: 0 0 0 2px var(--brand) inset;
     }
     @media (prefers-color-scheme: dark){
-      :root{ --bg:#831843; --card:#9d174d; --card-2:#be185d; --text:#fdf2f8; --muted:#fbcfe8; }
+      :root{ --bg:#3b0a2a; --card:#6b103b; --card-2:#8b144b; --text:#ffe4ef; --muted:#ffd0e4; }
     }
     *{box-sizing:border-box}
     html,body{height:100%}
@@ -35,7 +35,7 @@
     .badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);background:linear-gradient(135deg,rgba(236,72,153,.15),rgba(219,39,119,.15));border:1px solid rgba(0,0,0,.08);padding:6px 10px;border-radius:999px}
     .title{font-weight:800;font-size:28px;margin:10px 0 6px;letter-spacing:.3px}
     .subtitle{color:var(--muted);font-size:14px;margin:0 0 20px}
-    .card{background:linear-gradient(180deg, var(--card), var(--card-2));border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+    .card{background:linear-gradient(180deg, var(--card), var(--card-2));border:1px solid rgba(0,0,0,.06);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);}
     .section{padding:18px}
     .row{display:grid;gap:12px}
     .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg, var(--brand), var(--brand-2));color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;transition:transform .08s ease,opacity .2s}
@@ -66,9 +66,7 @@
     <h1 class="title">Kuiz Cinta: <span class="heart">❤</span> Anda vs Crush</h1>
     <p class="subtitle">Jawab soalan ringkas ini, lihat skor cinta anda serta kategori — dan kongsikan pada kawan atau si dia 😉</p>
 
-    <div id="app" class="card">
-      <!-- Dynamic content goes here -->
-    </div>
+    <div id="app" class="card"></div>
 
     <footer>
       Dibangunkan oleh <strong>Lisa ChatGPT</strong> · Powered by <strong>Sukor Rija Legacy</strong>
@@ -76,7 +74,236 @@
   </div>
 
 <script>
-// JavaScript content sama seperti versi sebelumnya, hanya CSS tema berubah ke pink
+(function(){
+  const QUIZ_KEY = 'kuiz_cinta_v1';
+
+  const QUESTIONS = [
+    { q: 'Bila crush anda online, anda…', opts:[
+      {k:'A', t:'Buat-buat tak nampak 🙈', v:1},
+      {k:'B', t:'Tunggu dia tegur dulu', v:2},
+      {k:'C', t:'Terus tegur macam operator 24 jam 📞', v:3}
+    ]},
+    { q: 'Bila crush post gambar baru, anda…', opts:[
+      {k:'A', t:'Like je, malas komen', v:1},
+      {k:'B', t:'Komen ringkas “Nice 😎”', v:2},
+      {k:'C', t:'Karangan SPM penuh pujian ✍️', v:3}
+    ]},
+    { q: 'Kalau crush tak reply mesej sehari, anda…', opts:[
+      {k:'A', t:'Relax, mungkin dia busy', v:1},
+      {k:'B', t:'Overthinking sikit 🤔', v:2},
+      {k:'C', t:'Doa tahajud mintak dia reply 😅', v:3}
+    ]},
+    { q: 'Crush ajak keluar, anda…', opts:[
+      {k:'A', t:'Tengok jadual dulu', v:1},
+      {k:'B', t:'Utamakan dia, adjust plan lain', v:2},
+      {k:'C', t:'Belanja siap bagi hadiah 🎁', v:3}
+    ]},
+    { q: 'Kalau ada orang lain suka crush, anda…', opts:[
+      {k:'A', t:'Tak kisah, chill je', v:1},
+      {k:'B', t:'Bersaing sihat', v:2},
+      {k:'C', t:'Strat battle macam Mobile Legends 🎮', v:3}
+    ]},
+    { q: 'Bila nampak nama crush di notifikasi, anda…', opts:[
+      {k:'A', t:'Baca nanti', v:1},
+      {k:'B', t:'Baca cepat-cepat', v:2},
+      {k:'C', t:'Terus balas walau tengah meeting 😬', v:3}
+    ]},
+    { q: 'Topik perbualan anda dengan crush biasanya…', opts:[
+      {k:'A', t:'Umum & santai', v:1},
+      {k:'B', t:'Campur personal sikit', v:2},
+      {k:'C', t:'Deep talk masa depan bersama 🏡', v:3}
+    ]},
+    { q: 'Anda simpan tarikh penting crush (contoh hari lahir)?', opts:[
+      {k:'A', t:'Tak pasti', v:1},
+      {k:'B', t:'Agak-ingat', v:2},
+      {k:'C', t:'Set reminder + surprise plan 🎉', v:3}
+    ]},
+    { q: 'Jika plan dengan crush batal last minute…', opts:[
+      {k:'A', t:'No hard feelings', v:1},
+      {k:'B', t:'Sedih sikit tapi okay', v:2},
+      {k:'C', t:'Cari slot lain on the spot', v:3}
+    ]},
+    { q: 'Apa perasaan bila dengar nama crush?', opts:[
+      {k:'A', t:'Biasa-biasa je', v:1},
+      {k:'B', t:'Berbunga sikit', v:2},
+      {k:'C', t:'Butterflies + orchestra penuh 🎻', v:3}
+    ]}
+  ];
+
+  const TIERS = [
+    { key:'lowkey', title:'Cinta Low‑Key', range:[10,15], emoji:'😎', color:'var(--warn)',
+      desc:'Anda rilek & tak suka tunjuk. Mungkin si dia tak perasan — hint kecil-kecil pun dah memadai.' },
+    { key:'balanced', title:'Cinta Seimbang', range:[16,23], emoji:'💖', color:'var(--ok)',
+      desc:'Anda minat tapi masih jaga sempadan. Tempo ideal untuk kenal hati budi tanpa rimas.' },
+    { key:'allout', title:'Cinta All‑Out', range:[24,30], emoji:'🔥', color:'var(--danger)',
+      desc:'Anda komited habis! Pastikan dua hala ya — berani luah dengan cara matang & hormat.' }
+  ];
+
+  let state = { i: 0, answers: Array(QUESTIONS.length).fill(null) };
+  const $app = document.getElementById('app');
+
+  function save(){ try{ localStorage.setItem(QUIZ_KEY, JSON.stringify(state)); }catch{} }
+  function load(){ try{ const raw = localStorage.getItem(QUIZ_KEY); if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.answers)){ state = s; } } }catch{} }
+  function score(){ return state.answers.reduce((a,b)=>a+(b||0),0); }
+  function tierFor(total){ return TIERS.find(t => total>=t.range[0] && total<=t.range[1]) || TIERS[0]; }
+
+  function progressBar(){
+    const w = Math.round((state.i)/QUESTIONS.length*100);
+    return `<div class="section" aria-live="polite">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w}"><div class="bar" style="width:${w}%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px" class="muted">
+        <div>Soalan ${Math.min(state.i+1, QUESTIONS.length)} / ${QUESTIONS.length}</div>
+        <div>Skor semasa: ${score()} / ${QUESTIONS.length*3}</div>
+      </div>
+    </div>`;
+  }
+
+  function viewWelcome(){
+    $app.innerHTML = `
+      <div class="section" style="padding-bottom:0">
+        <div class="row">
+          <div class="result-pill">❤️ Selamat datang ke Kuiz Cinta</div>
+          <h2 style="margin:0;font-size:24px">Ukur chemistry anda dengan si dia</h2>
+          <p class="muted" style="margin-top:6px">10 soalan ringan. Ambil masa ~1 minit. Hasil boleh <em>share</em> terus.</p>
+        </div>
+      </div>
+      ${progressBar()}
+      <div class="section">
+        <div class="grid-2">
+          <button class="btn" id="start">MULAKAN</button>
+          <button class="btn secondary" id="resume">SAMBUNG (jika ada)</button>
+        </div>
+      </div>`;
+    document.getElementById('start').onclick = ()=>{ state.i=0; state.answers=Array(QUESTIONS.length).fill(null); save(); viewQuestion(); };
+    document.getElementById('resume').onclick = ()=>{ load(); viewQuestion(); };
+  }
+
+  function viewQuestion(){
+    const q = QUESTIONS[state.i];
+    const sel = state.answers[state.i];
+    const isLast = state.i === QUESTIONS.length-1;
+    $app.innerHTML = `
+      ${progressBar()}
+      <div class="section">
+        <div class="q">${q.q}</div>
+        <div class="row" role="radiogroup" aria-label="Pilihan Jawapan">
+          ${q.opts.map((o,idx)=>{
+            const id = `opt-${state.i}-${idx}`;
+            const checked = sel===o.v;
+            return `<label class="opt" data-checked="${checked}" for="${id}">
+              <input type="radio" id="${id}" name="q${state.i}" value="${o.v}" ${checked?'checked':''} />
+              <div><strong>${o.k}.</strong> ${o.t}</div>
+            </label>`
+          }).join('')}
+        </div>
+        <div class="space"></div>
+        <div style="display:flex;gap:10px;justify-content:space-between">
+          <button class="btn secondary" id="prev" ${state.i===0?'disabled':''}>Kembali</button>
+          <div style="display:flex;gap:10px">
+            <button class="btn ghost" id="clear">Kosongkan</button>
+            <button class="btn" id="next" ${sel?'' : 'disabled'}>${isLast?'Lihat Keputusan' : 'Seterusnya'}</button>
+          </div>
+        </div>
+      </div>`;
+
+    [...$app.querySelectorAll('input[type=radio]')].forEach(r=>{
+      r.addEventListener('change', e=>{
+        state.answers[state.i] = Number(e.target.value);
+        save();
+        viewQuestion();
+      });
+    });
+    document.getElementById('prev').onclick = ()=>{ if(state.i>0){ state.i--; save(); viewQuestion(); } };
+    document.getElementById('next').onclick = ()=>{
+      if(state.i < QUESTIONS.length-1){ state.i++; save(); viewQuestion(); }
+      else { viewResult(); }
+    };
+    document.getElementById('clear').onclick = ()=>{ state.answers[state.i]=null; save(); viewQuestion(); };
+
+    $app.querySelectorAll('.opt').forEach((el)=>{
+      el.addEventListener('click', ()=>{
+        $app.querySelectorAll('.opt').forEach(x=>x.dataset.checked='false');
+        el.dataset.checked='true';
+      });
+    });
+  }
+
+  function shareData(total, tier){
+    const max = QUESTIONS.length*3;
+    const url = new URL(window.location.href);
+    url.searchParams.set('score', String(total));
+    url.searchParams.set('tier', tier.key);
+    const text = `Skor Cinta saya ${total}/${max} — ${tier.title} ${tier.emoji}. Cuba awak pula!`;
+    return {title:'Kuiz Cinta: Anda vs Crush', text, url: url.toString()};
+  }
+
+  function viewResult(){
+    const total = score();
+    const t = tierFor(total);
+    const max = QUESTIONS.length*3;
+
+    $app.innerHTML = `
+      <div class="section" style="padding-bottom:0">
+        <div class="result-pill" style="border-color:${t.color}">${t.emoji} Keputusan Kuiz</div>
+        <div style="display:flex;align-items:end;gap:12px;margin-top:6px">
+          <div class="result-big">${total}</div>
+          <div class="muted">/ ${max}</div>
+        </div>
+        <h2 style="margin:8px 0 0">${t.title}</h2>
+        <p class="muted" style="margin-top:8px">${t.desc}</p>
+      </div>
+      <div class="section">
+        <div class="grid-2">
+          <button class="btn" id="share">Kongsi Keputusan</button>
+          <button class="btn secondary" id="copy">Copy Link</button>
+        </div>
+        <div class="space"></div>
+        <div class="grid-2">
+          <a class="btn secondary center" id="wa" href="#">WhatsApp</a>
+          <button class="btn ghost" id="restart">Cuba Semula</button>
+        </div>
+      </div>`;
+
+    const data = shareData(total, t);
+
+    document.getElementById('share').onclick = async ()=>{
+      try{
+        if(navigator.share){ await navigator.share(data); }
+        else { await navigator.clipboard.writeText(`${data.text}\n${data.url}`); alert('Teks & pautan telah disalin.'); }
+      }catch(e){ }
+    };
+    document.getElementById('copy').onclick = async ()=>{
+      try{ await navigator.clipboard.writeText(`${data.text}\n${data.url}`); alert('Pautan disalin ke clipboard.'); }catch{}
+    };
+    const wa = document.getElementById('wa');
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(`${data.text}\n${data.url}`);
+    document.getElementById('restart').onclick = ()=>{ state.i=0; state.answers=Array(QUESTIONS.length).fill(null); save(); viewQuestion(); };
+
+    try{ localStorage.setItem(QUIZ_KEY + '_last', JSON.stringify({total,key:t.key})); }catch{}
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('score', String(total));
+    url.searchParams.set('tier', t.key);
+    history.replaceState(null, '', url.toString());
+  }
+
+  function renderFromParams(){
+    const p = new URLSearchParams(location.search);
+    const s = Number(p.get('score'));
+    const key = p.get('tier');
+    if(!s || !key) return false;
+    const t = TIERS.find(x=>x.key===key) || tierFor(s);
+    state.i = QUESTIONS.length; // set to end
+    viewResult();
+    return true;
+  }
+
+  if(!renderFromParams()){
+    load();
+    if(state.answers.every(v=>v===null)) viewWelcome();
+    else viewQuestion();
+  }
+})();
 </script>
 </body>
 </html>
